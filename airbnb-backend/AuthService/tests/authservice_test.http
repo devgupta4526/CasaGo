@@ -1,0 +1,58 @@
+### 1️⃣ Health Check
+GET http://localhost:3000/ping
+
+###
+
+### 2️⃣ Create User (Signup)
+POST http://localhost:3000/signup
+Content-Type: application/json
+
+{
+  "username": "dev",
+  "email": "dev@example.com",
+  "password": "StrongPass123"
+}
+
+###
+
+### 3️⃣ Login User (Get JWT)
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "dev@example.com",
+  "password": "StrongPass123"
+}
+
+> {% client.global.set("auth_token", eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRldkBleGFtcGxlLmNvbSIsImlkIjoxfQ.aVJoazjZheSWgAthI1_QgtZ2B4yG93DTUcoVKkTiHws) %}
+
+###
+
+### 4️⃣ Get Profile (Authorized)
+GET http://localhost:3000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRldkBleGFtcGxlLmNvbSIsImlkIjoxfQ.aVJoazjZheSWgAthI1_QgtZ2B4yG93DTUcoVKkTiHws
+
+###
+
+### 5️⃣ Create Role (Admin required)
+POST http://localhost:3000/roles
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "name": "admin",
+  "description": "Administrator role"
+}
+
+###
+
+### 6️⃣ Get All Roles
+GET http://localhost:3000/roles
+
+###
+
+### 7️⃣ Assign Role to User (Admin required)
+POST http://localhost:3000/roles/1/assign/1
+Authorization: Bearer {{auth_token}}
+
+###
